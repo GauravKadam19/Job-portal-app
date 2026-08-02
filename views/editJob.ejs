@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("./partials/header.ejs") %>
+</head>
+
+<body>
+    <%- include("./partials/navbar.ejs") %>
+
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+
+
+                    <form action="/emp/dashboard/edit-job/<%=job._id%>" method="POST" id="postJobForm">
+
+                        <div class="mb-3">
+                            <label class="form-label">Job Title</label>
+                            <input type="text" name="title" class="form-control" value="<%= job.title %>" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3"
+                                required> <%= job.description %></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <input type="text" name="location" class="form-control" required
+                                value="<%= job.location %>">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label d-block">Job Type</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jobType" id="fullTime"
+                                    value="full-time" required>
+                                <label class="form-check-label" for="fullTime">Full-time</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jobType" id="partTime"
+                                    value="part-time" required>
+                                <label class="form-check-label" for="partTime">Part-time</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="jobType" id="internship"
+                                    value="internship" required>
+                                <label class="form-check-label" for="internship">Internship</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Skills Required</label>
+                            <input type="text" name="skillsRequired" class="form-control"
+                                placeholder="e.g. React, Node.js, MongoDB (comma separated)" required
+                                value="<%= job.skillsRequired %>">
+                            <div class="form-text">Separate multiple skills with commas.</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Min CTC (₹ LPA)</label>
+                                <input type="number" name="minCTC" class="form-control" min="0" step="0.1"
+                                    placeholder="e.g. 4" value="<%= job.minCTC %>">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Max CTC (₹ LPA)</label>
+                                <input type="number" name="maxCTC" class="form-control" min="0" step="0.1"
+                                    placeholder="e.g. 8" value="<%= job.maxCTC %>">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Experience Required (years)</label>
+                            <input type="number" name="experienceRequired" class="form-control" min="0"
+                                placeholder="e.g. 2" required value="<%= job.experienceRequired %>">
+                        </div>
+
+                        <button type="submit" class="btn btn-warning">Edit Job</button>
+
+            
+
+                        <a href="/emp/dashboard" class="btn btn-primary">
+                            Go to Dashboard
+                        </a>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <%- include("./partials/script.ejs") %>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/header') %>
+    <title>My Applications</title>
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <div class="container mt-5 mb-5">
+        <h3 class="mb-4">My Applications</h3>
+
+        <% if (appliedJobs.length === 0) { %>
+            <p class="text-muted">You haven't applied to any jobs yet.</p>
+            <a href="/" class="btn btn-primary">Browse Jobs</a>
+        <% } else { %>
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% appliedJobs.forEach(app => { %>
+                        <tr>
+                            <td>
+                                <a href="/user/show-job/<%= app.job._id %>"><%= app.job.title %></a>
+                            </td>
+                            <td><%= app.job.company %></td>
+                            <td><%= app.createdAt.toDateString() %></td>
+                            <td>
+                                <span class="badge
+                                    <%= app.status === 'applied' ? 'bg-secondary' : '' %>
+                                    <%= app.status === 'shortlisted' ? 'bg-info' : '' %>
+                                    <%= app.status === 'rejected' ? 'bg-danger' : '' %>
+                                    <%= app.status === 'hired' ? 'bg-success' : '' %>
+                                ">
+                                    <%= app.status %>
+                                </span>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>

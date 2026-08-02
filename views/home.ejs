@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/header') %>
+    <title>Jobs</title>
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="col-md-3 border-end p-4">
+                <h6 class="mb-3 fw-bold">Filters</h6>
+
+                <form action="/user/filter-jobs" method="GET">
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Job Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="jobType" value="full-time"
+                                   id="fullTime" <%= locals.jobType && jobType.includes('full-time') ? 'checked' : '' %>>
+                            <label class="form-check-label" for="fullTime">Full-time</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="jobType" value="part-time"
+                                   id="partTime" <%= locals.jobType && jobType.includes('part-time') ? 'checked' : '' %>>
+                            <label class="form-check-label" for="partTime">Part-time</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="jobType" value="internship"
+                                   id="internship" <%= locals.jobType && jobType.includes('internship') ? 'checked' : '' %>>
+                            <label class="form-check-label" for="internship">Internship</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Location</label>
+                        <input type="text" name="location" class="form-control form-control-sm"
+                               placeholder="e.g. Hyderabad" value="<%= locals.location || '' %>">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Min Experience (years)</label>
+                        <input type="number" name="minExperience" class="form-control form-control-sm"
+                               min="0" placeholder="e.g. 2" value="<%= locals.minExperience || '' %>">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold small">Min CTC (LPA)</label>
+                        <input type="number" name="minCTC" class="form-control form-control-sm"
+                               min="0" placeholder="e.g. 4" value="<%= locals.minCTC || '' %>">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm w-100 mb-2">Apply Filters</button>
+                    <a href="/" class="btn btn-outline-secondary btn-sm w-100">Clear All</a>
+
+                </form>
+            </div>
+
+        
+            <div class="col-md-9 p-4">
+
+                <p class="text-muted mb-3"><%= jobs.length %> job<%= jobs.length !== 1 ? 's' : '' %> found</p>
+
+                <% if (jobs.length === 0) { %>
+                    <p class="text-muted">No jobs match your filters. Try adjusting them.</p>
+                <% } else { %>
+                    <% jobs.forEach(job => { %>
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <h5 class="card-title mb-1"><%= job.title %></h5>
+                                    <small class="text-muted"><%= job.createdAt.toDateString() %></small>
+                                </div>
+                                <p class="text-muted mb-1"><%= job.company %> · <%= job.location %> · <%= job.jobType %></p>
+                                <p class="mb-2">₹<%= job.minCTC %>–<%= job.maxCTC %> LPA · <%= job.experienceRequired %> yrs exp</p>
+                                <a href="/user/show-job/<%= job._id %>" class="btn btn-sm btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    <% }) %>
+                <% } %>
+
+            </div>
+
+        </div>
+    </div>
+
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>
+

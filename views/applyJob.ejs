@@ -1,0 +1,44 @@
+<!-- views/applyJob.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/header') %>
+    <title>Apply - <%= job.title %></title>
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+
+                <h4 class="mb-1">Apply for <%= job.title %></h4>
+                <p class="text-muted mb-4"><%= job.company %> · <%= job.location %></p>
+
+                <form action="/user/jobs/<%= job._id %>/apply" method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Resume Link</label>
+                        <input type="url" name="resumeLink" class="form-control"
+                               placeholder="https://drive.google.com/..." required>
+                        <div class="form-text">Paste a shareable link to your resume (Google Drive, Dropbox, etc.). Make sure sharing is set to "Anyone with the link."</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cover Letter </label>
+                        <textarea name="coverLetter" class="form-control" rows="4"
+                                  placeholder="Why are you a good fit for this role?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                    <a href="/user/show-job/<%= job._id %>" class="btn btn-secondary">Cancel</a>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+
+        <title>signup</title>
+
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+        <div style="width: 100%; max-width: 400px;">
+            <h3 class="mb-4 text-center">Sign Up</h3>
+
+            <form action="/emp/signup" method="post">
+
+                <div class="row mb-3">
+                    <label for="name" class="col-sm-2 col-form-label">Full Name</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="name" name="fullName" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="inputEmail3" class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10">
+                        <input type="email" class="form-control" id="inputEmail3" name="workEmail" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="inputPassword3" class="col-sm-2 col-form-label">Password</label>
+                    <div class="col-sm-10">
+                        <input type="password" class="form-control" id="inputPassword3" name="password" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="inputPassword3" class="col-sm-2 col-form-label">Company Name</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="inputPassword3" name="companyDetails[companyName]" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    
+                    <div class="row-mb-10">
+                        Type
+                        
+                        <input type="radio" id="cmp" class="ms-4" name="companyDetails[type]" value="company" >
+                        <label for="cmp" class="me-1">Company</label>
+                    
+                        <input type="radio" id="consultancy" name="companyDetails[type]" value="consultancy">
+                        <label for="consultancy">Consultancy</label>
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+                    <label for="inputPassword3" class="col-sm-2 col-form-label">city</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="inputPassword3" name="companyDetails[city]" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-sm-10 offset-sm-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="gridCheck1" required>
+                            <label class="form-check-label" for="gridCheck1">
+                                I have read all terms and conditions
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign in</button>
+                 <a href="/emp/signin" class="btn btn-outline-success">LogIn</a>
+            </form>
+        </div>
+
+</body>
+
+</html>

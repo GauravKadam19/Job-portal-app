@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('./partials/header') %>
+    <title>Applicants - <%= job.title %></title>
+</head>
+<body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <div class="container mt-5 mb-5">
+
+        <h4 class="mb-1">Applicants for <%= job.title %></h4>
+        <p class="text-muted mb-4"><%= applications.length %> applicant<%= applications.length !== 1 ? 's' : '' %></p>
+
+        <% if (applications.length === 0) { %>
+            <p class="text-muted">No one has applied to this job yet.</p>
+        <% } else { %>
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Resume</th>
+                        <th>Cover Letter</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% applications.forEach(app => { %>
+                        <tr>
+                            <td><%= app.applicant.name %></td>
+                            <td><%= app.applicant.email %></td>
+                            <td>
+                                <a href="<%= app.resumeLink %>" target="_blank" rel="noopener">View Resume</a>
+                            </td>
+                            <td style="max-width: 250px; white-space: normal;"><%= app.coverLetter || '-' %></td>
+                            <td><%= app.createdAt.toDateString() %></td>
+                            <td>
+                                <form action="/emp/applications/<%= app._id %>/status" method="POST" class="d-flex gap-2">
+                                    <select name="status" class="form-select form-select-sm" style="width: auto;">
+                                        <option value="applied" <%= app.status === 'applied' ? 'selected' : '' %>>Applied</option>
+                                        <option value="shortlisted" <%= app.status === 'shortlisted' ? 'selected' : '' %>>Shortlisted</option>
+                                        <option value="rejected" <%= app.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+                                        <option value="hired" <%= app.status === 'hired' ? 'selected' : '' %>>Hired</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+
+        <a href="/emp/dashboard" class="btn btn-secondary mt-3">Back to Dashboard</a>
+
+    </div>
+
+    <%- include('./partials/script.ejs') %>
+</body>
+</html>

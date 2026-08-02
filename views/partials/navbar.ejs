@@ -1,0 +1,149 @@
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid ">
+        <a class="navbar-brand" href="/">CareerBridge</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#">Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Companies</a>
+                </li>
+
+
+
+                <% if(!locals.user || locals.user.role!="employer" ) {%>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            For Employers
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="/emp/signup">Register</a></li>
+                            <hr class="dropdown-divider">
+                            <li><a class="dropdown-item" href="/emp/signin">LogIn</a></li>
+                            <!-- <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li> -->
+                        </ul>
+                    </li>
+
+                    <!--
+                <li class="nav-item">
+                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                </li> -->
+                    <% } else if(locals.user.role=="employer" ) {%>
+
+
+                        
+
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                For User
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="/user/signup">Register</a></li>
+                                <hr class="dropdown-divider">
+                                <li><a class="dropdown-item" href="/user/signin">LogIn</a></li>
+                                <!-- <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <li><a class="dropdown-item" href="#">Something else here</a></li> -->
+                            </ul>
+                        </li>
+
+                        <!--
+                <li class="nav-item">
+                    <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                </li> -->
+                        <% } %>
+
+                        <li class="nav-item">
+                            <a class="btn btn-success ms-2" href="/emp/post-job" data-bs-toggle="modal"
+                                data-bs-target="#createJobModal">
+                                Create Job
+                            </a>
+                        </li>
+
+
+
+
+            </ul>
+
+            <% if (!locals.user || user.role !=='employer' ) { %>
+                <form action="/user/search-job" method="get" class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"
+                        name="search" />
+                    <button class="btn btn-outline-success me-4" type="submit">Search</button>
+                </form>
+                <% } %>
+
+
+
+                    <% if(locals.user) {%>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end align-items-center">
+
+                            <% if (user.role !=='employer' ) { %>
+                                <a href="/user/my-applications" class="btn btn-outline-secondary">My Applications</a>
+                                <% } %>
+
+                                    <!-- Profile dropdown -->
+                                    <div class="dropdown">
+                                        <button class="btn btn-outline-dark dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <%= user.role==='employer' ? 'My Company' : 'My Profile' %>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item"
+                                                    href="<%= user.role === 'employer' ? '/emp/dashboard/profile' : '/user/profile' %>">
+                                                    Edit Profile
+                                                </a>
+                                            </li>
+                                            <% if (user.role==='employer' ) { %>
+                                                <li><a class="dropdown-item" href="/emp/dashboard">Dashboard</a></li>
+                                                <% } %>
+                                                    <li>
+                                                        <hr class="dropdown-divider">
+                                                    </li>
+                                                    <li>
+                                                        <form action="/logout" method="get" class="px-3">
+                                                            <button type="submit"
+                                                                class="btn btn-danger btn-sm w-100">Logout</button>
+                                                        </form>
+                                                    </li>
+                                        </ul>
+                                    </div>
+
+                        </div>
+
+
+
+                        <%} else {%>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <form action="/user/signin" method="get">
+                                    <button type="submit" class="btn btn-outline-primary">LogIn</button>
+                                </form>
+
+                                <form action="/user/signup" method="get">
+                                    <button class="btn btn-danger" type="submit">Register</button>
+                                </form>
+                            </div>
+
+                            <%} %>
+
+
+
+
+        </div>
+    </div>
+</nav>

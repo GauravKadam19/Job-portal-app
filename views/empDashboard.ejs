@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include("./partials/header.ejs") %>
+        <title>Document</title>
+</head>
+
+<body>
+
+    <%- include("./partials/navbar.ejs") %>
+
+
+        <div class="modal fade" id="createJobModal" tabindex="-1" aria-labelledby="createJobModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="createJobModalLabel">Post a New Job</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <form action="/emp/post-job" method="POST" id="postJobForm">
+
+                            <div class="mb-3">
+                                <label class="form-label">Job Title</label>
+                                <input type="text" name="title" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <textarea name="description" class="form-control" rows="3" required></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Location</label>
+                                <input type="text" name="location" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label d-block">Job Type</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="jobType" id="fullTime"
+                                        value="full-time" checked required>
+                                    <label class="form-check-label" for="fullTime">Full-time</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="jobType" id="partTime"
+                                        value="part-time">
+                                    <label class="form-check-label" for="partTime">Part-time</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="jobType" id="internship"
+                                        value="internship">
+                                    <label class="form-check-label" for="internship">Internship</label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Skills Required</label>
+                                <input type="text" name="skillsRequired" class="form-control"
+                                    placeholder="e.g. React, Node.js, MongoDB (comma separated)" required>
+                                <div class="form-text">Separate multiple skills with commas.</div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Min CTC (₹ LPA)</label>
+                                    <input type="number" name="minCTC" class="form-control" min="0" step="0.1"
+                                        placeholder="e.g. 4">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Max CTC (₹ LPA)</label>
+                                    <input type="number" name="maxCTC" class="form-control" min="0" step="0.1"
+                                        placeholder="e.g. 8">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Experience Required (years)</label>
+                                <input type="number" name="experienceRequired" class="form-control" min="0"
+                                    placeholder="e.g. 2" required>
+                            </div>
+
+                        </form>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" form="postJobForm" class="btn btn-success">Post Job</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <% if(locals.jobs && jobs.length>0) { %>
+
+            <div class="d-flex flex-column align-items-center gap-3">
+
+                <% jobs.forEach(job=> { %>
+                    <div class="card" style="width: 600px;">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h5 class="card-title mb-0">
+                                    <%= job.title %>
+                                </h5>
+                                <span class="badge <%= job.status === 'open' ? 'bg-success' : 'bg-secondary' %>">
+                                    <%= job.status %>
+                                </span>
+                            </div>
+
+                            <p class="card-text text-muted mb-1 mt-2">
+                                <%= job.location %> · <%= job.jobType %>
+                            </p>
+
+                            <p class="card-text mb-1">
+                                ₹<%= job.minCTC %>–<%= job.maxCTC %> LPA · <%= job.experienceRequired %> yrs exp
+                            </p>
+
+                            <p class="card-text mb-0">
+                                <small class="text-body-secondary">Posted <%= job.createdAt.toDateString() %></small>
+                            </p>
+
+                            <div class="d-flex align-items-center gap-2 mt-3 pt-2 border-top">
+                                <% if (job.applicantCount !==undefined) { %>
+                                    <span class="badge bg-primary">
+                                        <%= job.applicantCount %> applicants
+                                    </span>
+                                    <% } %>
+                                        <div class="ms-auto d-flex gap-2">
+                                            <a href="/emp/dashboard/edit-job/<%= job._id %>"
+                                                class="btn btn-sm btn-outline-warning">Edit</a>
+                                            <a href="/emp/dashboard/job/<%= job._id %>/applicants"
+                                                class="btn btn-sm btn-outline-primary">Applicants</a>
+                                            <a href="/emp/dashboard/show-job/<%= job._id %>"
+                                                class="btn btn-sm btn-outline-success">Show Details</a>
+
+                                            <form action="/emp/dashboard/toggle-status/<%= job._id %>" method="POST"
+                                                class="d-inline">
+                                                <button type="submit"
+                                                    class="btn btn-sm <%= job.status === 'open' ? 'btn-outline-secondary' : 'btn-outline-success' %>">
+                                                    <%= job.status==='open' ? 'Close Job' : 'Reopen Job' %>
+                                                </button>
+                                            </form>
+                                        </div>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+
+            </div>
+
+            <% } %>
+
+
+                <%- include("./partials/script.ejs") %>
+
+</body>
+
+</html>

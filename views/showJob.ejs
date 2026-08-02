@@ -1,0 +1,76 @@
+<!-- views/jobDetails.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("./partials/header.ejs") %>
+</head>
+<body>
+    <%- include("./partials/navbar.ejs") %>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h2 class="mb-1"><%= job.title %></h2>
+                            <span class="badge <%= job.status === 'open' ? 'bg-success' : 'bg-secondary' %> fs-6">
+                                <%= job.status %>
+                            </span>
+                        </div>
+
+                        <p class="text-muted"><%= job.location %> · <%= job.jobType %></p>
+
+                        <hr>
+
+                        <h6>Description</h6>
+                        <p class="text-secondary"><%= job.description %></p>
+
+                        <h6 class="mt-3">Skills Required</h6>
+                        <p class="text-secondary"><%= job.skillsRequired %></p>
+
+                        <div class="d-flex gap-5 mt-4">
+                            <div>
+                                <div class="text-muted small">MIN CTC</div>
+                                <div class="fw-semibold">₹<%= job.minCTC %> LPA</div>
+                            </div>
+                            <div>
+                                <div class="text-muted small">MAX CTC</div>
+                                <div class="fw-semibold">₹<%= job.maxCTC %> LPA</div>
+                            </div>
+                            <div>
+                                <div class="text-muted small">EXPERIENCE</div>
+                                <div class="fw-semibold"><%= job.experienceRequired %> years</div>
+                            </div>
+                        </div>
+
+                        <p class="text-muted small mt-4">Posted on <%= job.createdAt.toDateString() %></p>
+
+                        <hr>
+
+                        <div class="d-flex gap-2">
+                            <a href="/emp/dashboard/edit-job/<%= job._id %>" class="btn btn-outline-warning">
+                                Edit Job
+                            </a>
+
+                            <form action="/emp/dashboard/delete-job/<%= job._id %>" method="POST">
+                                <button type="submit" class="btn btn-outline-danger">Delete Job</button>
+                            </form>
+
+                            <a href="/emp/dashboard" class="btn btn-secondary ms-auto">
+                                Back to Dashboard
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <%- include("./partials/script.ejs") %>
+</body>
+</html>
